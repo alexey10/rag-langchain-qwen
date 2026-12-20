@@ -17,3 +17,4 @@ class RAGState(TypedDict):
     rewrite_cache_hit: bool
     knowledge_base_id: NotRequired[str]
     model: NotRequired[str]
+    no_context: NotRequired[bool]
