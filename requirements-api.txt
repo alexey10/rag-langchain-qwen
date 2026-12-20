@@ -12,3 +12,6 @@ langchain-huggingface
 chromadb
 ollama
 sentence-transformers
+langchain-community==0.4.2
+
+python-multipart
