@@ -7,6 +7,7 @@ from app.graph.nodes import (
     retrieve,
     generate,
     validate,
+    no_context_response,
 )
 
 graph = StateGraph(RAGState)
@@ -22,6 +23,14 @@ def route_after_start(state):
         return "rewrite"
 
     return "retrieve"
+
+
+def route_after_retrieve(state):
+
+    if state.get("no_context", False):
+        return "no_context"
+
+    return "generate"
 
 
 def route_validation(state):
@@ -48,6 +57,7 @@ graph.add_node("rewrite_query", rewrite_query)
 graph.add_node("retrieve", retrieve)
 graph.add_node("generate", generate)
 graph.add_node("validate", validate)
+graph.add_node("no_context_response", no_context_response)
 
 graph.set_entry_point("start")
 
@@ -65,9 +75,18 @@ graph.add_edge(
     "retrieve"
 )
 
-graph.add_edge(
+graph.add_conditional_edges(
     "retrieve",
-    "generate"
+    route_after_retrieve,
+    {
+        "no_context": "no_context_response",
+        "generate": "generate",
+    }
+)
+
+graph.add_edge(
+    "no_context_response",
+    END
 )
 
 graph.add_conditional_edges(

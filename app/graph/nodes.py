@@ -83,7 +83,16 @@ def retrieve(state):
     print(f"Retrieved docs: {len(docs)}")
 
     return {
-        "documents": docs
+        "documents": docs,
+        "no_context": len(docs) == 0,
+    }
+
+# Empty Retrieval Response Node
+
+@traced_node
+def no_context_response(state):
+    return {
+        "answer": "I couldn't find relevant information in this knowledge base."
     }
 
 #Generation Node
