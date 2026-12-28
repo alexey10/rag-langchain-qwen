@@ -5,15 +5,9 @@ from langsmith import traceable
 from app.retrieval.retriever import get_retriever
 from app.llm.qwen_llm import get_llm
 
-llm = get_llm()
-
 def get_state_llm(state):
     model = state.get("model")
-
-    if model:
-        return get_llm(model)
-
-    return llm
+    return get_llm(model)
 
 from app.prompts.rewrite_prompt import (
     get_rewrite_prompt
